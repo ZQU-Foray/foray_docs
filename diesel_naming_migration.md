@@ -6,6 +6,9 @@
 > 结果 **是 2 票 / 否 0 票**（2026-10-29 发起）。
 > **范围**：上位机软件系统（L1–L5 + 工具层）的**仓名前缀**、**ROS 包名**、**C++ 命名空间**与**层声明文件**。
 
+> **边界补注（2026-12-19，Phase 1 追溯）**：本文是 **P4 命名迁移的历史记录与回执**，不是软件包命名、公共契约或目标仓拓扑的现行权威。Phase 1 的软件包命名（四段式、包目录/CMake project/namespace/头文件/ROS 类型路径）以 [`package_naming.md`](package_naming.md) 为唯一权威；公共契约以 [`interface_contract.md`](interface_contract.md) 为准；仓拓扑与职责以 [`repository_structure.md`](repository_structure.md) 为准；D01–D22 的证据与状态见 [`diesel_2027_traceability.md`](diesel_2027_traceability.md)。
+> 文中 `diesel_<repo>_<module>` 等包名是 P4 时点的记录或存量名，**不是 2027 新包规则**；新包按 `package_naming.md` 四段式，存量包按该文 §10 在下一次破坏性版本迁移。文中的 L1–L5 分层与职责表述按迁移时点理解，目标架构以 `algorithm_structure.md` / `repository_structure.md` 为准。§7 执行进度是 2026-11-12 时点的记录，后续状态不回写；P4 仓名迁移完成不代表 D13–D20 已实施。此补注不改写正文历史记录。
+
 ---
 
 ## 0. 为什么改、改到哪
