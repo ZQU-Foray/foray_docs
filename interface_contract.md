@@ -670,7 +670,7 @@ RFC、Issue、PR 讨论中尚未批准的字段、频率、阈值、QoS 值和�
 |---|---|---|---|
 | **D02** | [E1 第 02 项](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7804655703) | §1.3、§14、§16 | 五个旧视觉类型退出在役定义/生成/构建；无归档副本、仅 Git 历史；排除内部同名；不把退役扩大到视觉业务或决策内部类型 |
 | **D05** | [E1 第 05 项](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7804655703) | §2、§3、§4、§7、§8、§15 | 一对真实跨仓生产/消费确认；标准类型优先；十项元数据；单仓内部模型不进公共仓 |
-| **D06** | [E1 第 06 项](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7804655703) | §14、§16、§14.4 | 先通知、全范围依赖核查、下游确认后再移除；当前只完成方向与通知，不虚报迁移完成 |
+| **D06** | [E1 第 06 项](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7804655703) | §14、§16、§14.4 | 先通知、全范围依赖核查、下游确认后再移除；2026-12-24 状态：`diesel_interfaces` 仓内旧视觉在役移除已完成（PR #23，`91e061c`）；D06 下游确认、跨仓清理与组织记录未完成，不得写成退役完成 |
 | **D12** | [E1 第 12 项](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7804655703) | §5、§6、§10、§11、§12、§13 | 规范先行与同步；PATCH/MINOR/MAJOR 按验证；末尾追加不自动兼容；七维兼容、影响面、审批和迁移期 |
 | **D22** | [E2 22B 与第 05 段](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7805074688) | §1.4、§3、§6.3 | 公共契约不改变两条 L6 路径平行、互不构建依赖/启动前提/必经处理；共享职责不自动转给 `diesel_teleop`；RFC 消息不因裁决自动冻结 |
 

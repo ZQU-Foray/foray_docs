@@ -93,7 +93,7 @@ L2：暂空，不建正式层；diesel_platform 内的 I/O 抽象保留，不再
 | `diesel_autonomy` / `diesel_teleop` / `diesel_safety` 建仓、更名或拆分 | **未执行**（迁移目标） | 2026-12 核验无这三仓；`diesel_decision` 仍存在；不得写成已落地 |
 | L2 空、平台内 I/O 抽象保留 | **规则已定（§8 M4；D09）** | 不建正式 L2 层/仓；`diesel_platform` 保留平台内抽象；旧文“L1 + L2-HAL”为历史叙述 |
 | 视觉旧契约退役（`Observation`、`ObservationArray`、`TrackedTarget`、视觉侧 `WorldSnapshot`、`GimbalCommand`） | **方向已裁决（D02），迁移未完成** | 只退役旧契约，不退役视觉业务；顺序与迁移按 [`interface_contract.md`](interface_contract.md) §14，迁移状态见 §8 M2；不得声称已清干净 |
-| `diesel_interfaces` 混合多包 | **目标；结构与迁移待专题/仓内执行** | 一仓可含多个 package（D01）；包名按 `package_naming.md`；仓名与包名分离（D15）；渐进迁移（D20）；不自称已重构 |
+| `diesel_interfaces` 混合多包 | **现状：已随 PR #23（`91e061c`，2026-12-20）落三包；其他仓多包/迁移未完成** | 一仓可含多个 package（D01）；`diesel_interfaces` 已落 `diesel_ros_interfaces_onboard`、`diesel_ros_interfaces_robolink`、`diesel_proto_codec_robolink` 三包；包名按 `package_naming.md`；仓名与包名分离（D15）；渐进迁移（D20）；不得自称全组织已重构 |
 | 仓/包命名渐进迁移、旧分支 D04（仅 `diesel_interfaces`） | **待执行；本阶段只做文档记录** | 仓名见 `naming.md`；包名见 `package_naming.md`；`diesel_interfaces` 旧工作分支清点、备份、保留、标记停用，不删除、不改写历史；其他仓旧分支独立记录，不据此停用；旧分支处理不在本阶段执行 |
 | `diesel_interfaces` 以最新 `origin/dev` 为唯一开发基线 | **规则已定（D03）** | 代码仓专属 `dev` 基线，不整体继承历史功能分支架构；不适用文档仓走 `main` 的例外 |
 | 直接机间通信：X5、`diesel_comms`、跨机器人同步、`SENTRY_SHARED` 等 | **移出 2027 赛季范围（D11）；未来保留** | 不删除、不作为 2027 优先冻结/交付/建仓/拆分前提；非直接机间通信的裁判接入、机内通信、上下位机通信不受影响 |
@@ -106,7 +106,7 @@ L2：暂空，不建正式层；diesel_platform 内的 I/O 抽象保留，不再
 | 横切面 | 2027 目标处置 | 状态/落点 |
 |---|---|---|
 | X1 健康与降级监管 | 保留健康、心跳、诊断、急停硬路径与降级触发上报；不判定权限；安全许可/仲裁、开火授权、失效安全/降级仲裁归 L5 `diesel_safety` | 安全仓未建；其余落仓待定 |
-| X2 接口契约 | 保留；公共契约准入/退役按 `interface_contract.md`；仓为 `diesel_interfaces`，混合多包；候选不自动冻结（见 `interface_contract.md` §6.3） | 现状仓存在；目标形态待迁移 |
+| X2 接口契约 | 保留；公共契约准入/退役按 `interface_contract.md`；仓为 `diesel_interfaces`，混合多包；候选不自动冻结（见 `interface_contract.md` §6.3） | `diesel_interfaces` 已含三包（PR #23，`91e061c`，2026-12-20）；其他仓与旧文档迁移待完成 |
 | X3 时间与同步 | 保留机内同步/新鲜度/TTL；跨机器人同步/时钟对齐移出 2027 范围（D11） | 机内能力保留；跨机器人未来 |
 | X4 可观测与调参 | 保留；不因本次治理删除 | 落仓待定 |
 | X5 分布式协同 | 直接机间通信全部为未来设计、2027 赛季范围外（D11）；非优先冻结 | 不建 2027 仓；保留设计 |
@@ -147,7 +147,7 @@ L2：暂空，不建正式层；diesel_platform 内的 I/O 抽象保留，不再
 
 | # | 仓库 | 层/面（现状） | 内容（现状；目标差异见 §2.3） | Owner | 变更率 |
 |---|---|---|---|---|---|
-| 1 | `diesel_interfaces` | **X2 契约** | 现状：仅 `generated/msg` 下 5 个旧视觉消息定义（`GimbalCommand`、`Observation`、`ObservationArray`、`TrackedTarget`、`WorldSnapshot`；按 D02 待退役）与 2 个 protocol YAML（`protocol/lower_link.yaml`、`protocol/vision.yaml`）；无 `.srv`/`.action`、无 `package.xml`、尚无已交付 ROS 源码；裁判系统消息待迁入（M1，见 §10）。目标：混合多包承载机内公共契约与裁判系统消息，包名见 `package_naming.md`；机间态势协议属未来设计、2027 赛季范围外（D11） | 架构 | 极低 |
+| 1 | `diesel_interfaces` | **X2 契约** | 现状：三包骨架（`diesel_ros_interfaces_onboard`、`diesel_ros_interfaces_robolink`、`diesel_proto_codec_robolink`，各含 `package.xml`、`CMakeLists.txt`、`README.md`；PR #23，2026-12-20，尚未发布）及仓级 `scripts/gen_lower_link.py`、`tests/`（含三包布局测试）；`generated/` 仅有 lower_link 生成物（`lower_link.hpp`、`message_table.md`），`protocol/` 为 `lower_link.yaml`、`lower_link.md` 与候选稿 `robolink.md`；旧视觉 5 个 msg 与 `protocol/vision.yaml` 已删除；无归档副本；尚无 msg/srv/action 定义；裁判系统消息待迁入（M1，见 §10）。目标：混合多包承载机内公共契约与裁判系统消息，包名见 `package_naming.md`；机间态势协议属未来设计、2027 赛季范围外（D11） | 架构 | 极低 |
 | 2 | `diesel_platform` | **L1**（平台内 I/O 抽象；L2 暂空） | 时间时钟 · 数学/滤波 · 参数系统 · 日志录制 · 错误码 + 平台内 I/O/HAL 抽象（底盘/云台/发射/串口/CAN/传感器封装） | 平台 | 低 |
 | 3 | `diesel_localization` | **L3** | 定位服务（内置地图 + 激光配准）· 地图管理 · 配准残差动态物体检测 | 导航 | 高 |
 | 4 | `diesel_vision_frontend` | **L3** | 目标检测前端：相机取流 · 多任务检测器（装甲板/后续目标）· PnP 几何 | 视觉 | 高 |
@@ -459,7 +459,7 @@ depends_on_layers: [L1]
 
 | 步 | 动作 | 边界/产出 |
 |---|---|---|
-| **M1** | 在现有 `diesel_interfaces` 内落契约候选与影响面评审（D01/D03/D05/D12） | 混合多包为迁移目标；以最新 `origin/dev` 为唯一开发基线；候选不自动冻结（见 [`interface_contract.md`](interface_contract.md) §6.3）；直接机间协议不属本步（D11） |
+| **M1** | 在现有 `diesel_interfaces` 内落契约候选与影响面评审（D01/D03/D05/D12） | `diesel_interfaces` 已随 PR #23（`91e061c`，2026-12-20）落三包（混合多包结构）；以最新 `origin/dev` 为唯一开发基线；候选不自动冻结（见 [`interface_contract.md`](interface_contract.md) §6.3）；直接机间协议不属本步（D11） |
 | **M2** | 旧视觉契约有序退役（D02/D06） | 先通知、核查依赖、确认迁移安排再移除；规则见 [`interface_contract.md`](interface_contract.md) §14；保留视觉业务与 L3 前端；清理未完成前不得声称已落地 |
 | **M3** | L6/L5 组织迁移：`diesel_decision` → `diesel_autonomy`（更名/拆分）+ `diesel_teleop`（新建）+ `diesel_safety`（独立仓、独立进程）（D07/D08/D21/D22） | 自主/手动平行，无相互构建/启动/必经依赖；共享职责另审；安全许可/仲裁不可绕过 |
 | **M4** | L2 收口与平台内 I/O 抽象保留（D09） | 不建正式 L2 层/仓；视觉前端保持 L3；不把旧“L2-HAL”当作第二套层级 |
