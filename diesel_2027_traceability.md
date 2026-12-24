@@ -85,7 +85,7 @@ python3 -B -c "from pathlib import Path; s=Path('diesel_2027_traceability.md').r
 - **D06 分列（整体保持「退役中/未完成」）**：
     - 已完成：`diesel_interfaces` 仓内旧视觉在役定义/生成/构建移除（PR #23，`91e061c`）；D04 停用公告已发布；视觉、决策、导航/定位的部分模块回复。
     - 未完成：全范围核查；平台/装配/裁判等下游确认（#20 无相关回复）；视觉未给出停止旧引用时间；#21 目标态势接口仍开放；跨仓文档/规划残留（2026-12-24 只读检查 `origin/dev`：`diesel_navigation` `docs/nav_architecture.md`、`decision.md`；`diesel_vision_frontend` `README.md`、`plan.md`；`diesel_vision_backend` `README.md`、`plan.md`；`diesel_robots` `decision.md`（:46））；旧分支引用清理；D06 组织记录。PR #23 仓内移除早于 E1 要求的下游确认链闭合，不得写成「经下游确认后完成退役」。
-- **§5 状态改动范围**：第 1 项本地改动待确认推送/未合入；第 2 项完成（D01/D03/D17 已随 PR #23 落地；D04 旧分支处置见第 4 项）；第 3、4 项部分完成；第 5–9 项未开始。
+- **§5 状态改动范围**：第 1 项 `.github` 收尾改动已推送/未合入（2026-12-24 20:00 推送；PR 未创建）；第 2 项完成（D01/D03/D17 已随 PR #23 落地；D04 旧分支处置见第 4 项）；第 3、4 项部分完成；第 5–9 项未开始。
 - **2026-12-19 原状态（历史，不抹去）**：
     - D01「interfaces 多包/目录改造与 README 同步未执行；本阶段未拆包」；
     - D02「方向已裁决并通知；视觉模块自述 dev 无旧视觉发布/订阅、旧引用只在未合并分支；全范围核查、下游确认、移除定义/生成/构建未完成」；
@@ -101,14 +101,14 @@ python3 -B -c "from pathlib import Path; s=Path('diesel_2027_traceability.md').r
 
 | # | 待办 | 证据 / 依据 | 状态（2026-12-24 复核） | 说明 |
 |---|---|---|---|---|
-| 1 | 同步 `ZQU-Foray/.github`：清理 `CONTRIBUTING` 中旧 `foray_*` 仓名、旧包名方案与旧 CI 模板叙述；不要恢复已删除的 `ci-template.yml` 或不存在的 `namespace-guard`/`style-config` 作业叙述 | R §6.4、§6.6、§10；.github #26/#27 现状（R §10） | 本地改动待确认推送/未合入 | 本轮仅 `.github` 本地改动（未推送、未合入）；远端 `.github` 仍为旧文本，不得写已完成或已同步；旧包名/CI 模板叙述不能作为现行规则 |
+| 1 | 同步 `ZQU-Foray/.github`：清理 `CONTRIBUTING` 中旧 `foray_*` 仓名、旧包名方案与旧 CI 模板叙述；不要恢复已删除的 `ci-template.yml` 或不存在的 `namespace-guard`/`style-config` 作业叙述 | R §6.4、§6.6、§10；.github #26/#27 现状（R §10） | 已推送/未合入（PR 未创建） | 本轮 `.github` 收尾改动已推送（2026-12-24 20:00；收尾分支 `docs/contributing-phase2-sync`，未合入）；远端 `.github` 仍为旧文本，不得写已完成或已同步；旧包名/CI 模板叙述不能作为现行规则 |
 | 2 | `diesel_interfaces` 落实 D01/D03/D17：混合多包与包化/目录、初始目标包名、最新 `origin/dev` 基线；D04 旧工作分支处置见第 4 项 | E1 01/03/17；R §8 M1；PN §1.2/§6.2；[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) | 完成 | D01/D03/D17 已随 PR #23 合入 `dev`（merge `91e061c`，2026-12-20；三包骨架、`dev` 基线、README 同步）；D04 旧工作分支处置见第 4 项（部分完成）；仅覆盖 `diesel_interfaces` 仓内，不表示其他仓已迁移 |
 | 3 | 完成旧视觉契约退役：全范围核查、下游确认、移除定义/生成/构建、清理未合并分支上的旧引用 | E1 02/06；E2；IC §14.4；模块自述见 E20 评论；[PR #23](https://github.com/ZQU-Foray/diesel_interfaces/pull/23) | 部分完成 | 已完成：`diesel_interfaces` 仓内旧视觉在役定义/生成/构建移除（PR #23，`91e061c`）；未完成：全范围核查、平台/装配/裁判等下游确认、跨仓文档/规划清理、旧分支引用清理、组织记录（D06 未完成，详见 §4.1）；不退役视觉业务；不删/改历史；同名内部 `WorldSnapshot` 不在范围 |
 | 4 | D04 仅针对 `diesel_interfaces` 的旧工作分支清点、确认备份、标记停用 | E1 04；R §6.1/§8 M5/§10；[#22 评论 7866386761](https://github.com/ZQU-Foray/diesel_interfaces/issues/22#issuecomment-7866386761) | 部分完成 | 已完成：清点公告（7 条旧线，2026-12-19）；未完成：负责人/备份确认（截至 2026-12-24 无回复）、标记停用与处置；新增 `feat/autonomy-intent`、`feat/vision-target-messages`（PR #24）不在旧线清单；不删除、不改写历史 |
 | 5 | 执行 D21：`diesel_decision` → `diesel_autonomy`，新建 `diesel_teleop`、`diesel_safety`，迁安全门/许可并满足 D07/D08/D22 | E2 21D/22B；R §8 M3 | 未开始 | 先核对下游依赖、组织文档、工作空间与 CI；共享职责另行明确 |
 | 6 | 部署 D10/D13–D20 的校验与存量迁移：同层构建检查、四段式词法/解析检查、逐包下一次破坏性版本迁移 | R §6.4/§6.5；PN §10/§12 | 未开始 | 不做全组织一次性改名；不把未来 CI 写成已部署 |
 | 7 | 其他仓文档同步：如 `diesel_localization` README 仍引 `diesel_decision`、导航历史设计仍有视觉 `WorldSnapshot` 规划描述；外仓旧「追加字段即兼容」、归档副本、旧计划叙述按 IC §17 处理 | E20 评论 [定位](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7831519348)、[导航](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7830414471)、[决策](https://github.com/ZQU-Foray/diesel_interfaces/issues/20#issuecomment-7864175976)；IC §17；2026-12-24 只读检查 | 未开始 | 残留位置（2026-12-24 只读检查 `origin/dev`）：`diesel_navigation` `docs/nav_architecture.md`、`decision.md`；`diesel_vision_frontend` `README.md`、`plan.md`；`diesel_vision_backend` `README.md`、`plan.md`；`diesel_robots` `decision.md`（:46）；`#21`（VisionTargetArray，OPEN）与 `#24`（`feat/vision-target-messages`，OPEN）是新目标态势线，不列为旧视觉残留；待目标仓/接口正式落地后同步；不在本阶段改外仓 |
-| 8 | 组织工程既有事项：team 授权、分支保护、fork 保护与 WebServer 规则真空等按 R §10 记录继续治理 | R §10 | 未开始 | 本轮 `.github` 本地改动未推送/未合入，不改变本项未完成状态；本轮未复核的既有记录不得当现状结论；Phase 1 不直接整改 |
+| 8 | 组织工程既有事项：team 授权、分支保护、fork 保护与 WebServer 规则真空等按 R §10 记录继续治理 | R §10 | 未开始 | 本轮 `.github` 收尾分支已推送、未合入，不改变本项未完成状态；本轮未复核的既有记录不得当现状结论；Phase 1 不直接整改 |
 | 9 | **其他仓旧分支待核（不属于 D04，不据此停用）**：`diesel_navigation` 的 `dev-rz` 独立记录、另行核验 | R §6.1、§8、§10 | 未开始 | 仅为独立待核线索；不归入 D04、不据此停用、不改本阶段；D04 只针对 `diesel_interfaces` |
 
 > 注：未关闭提案（如 E21、E20 后续候选）不因本清单自动批准、冻结或进入实施；应按 [`interface_contract.md`](interface_contract.md) 流程另行评审。D11 的机间通信为 2027 范围外的未来设计，不列入本阶段实施。
