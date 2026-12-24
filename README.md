@@ -32,7 +32,7 @@
 
 | 仓库 | 说明 |
 |---|---|
-| [`ZQU-Foray/.github`](https://github.com/ZQU-Foray/.github) | 组织默认文件：贡献指南、Issue / PR 模板；CI 模板已删除。CONTRIBUTING 中的旧仓名/旧包名与旧 CI 叙述待 Phase 2 同步（见追溯矩阵 §5） |
+| [`ZQU-Foray/.github`](https://github.com/ZQU-Foray/.github) | 组织默认文件：贡献指南、Issue / PR 模板；CI 模板已删除。CONTRIBUTING 中的旧仓名/旧包名与旧 CI 叙述已按 Phase 2 同步（[PR #44](https://github.com/ZQU-Foray/.github/pull/44)，2026-12-24；见追溯矩阵 §5） |
 | [`ControllerCode`](https://github.com/ZQU-Foray/ControllerCode) | 电控代码：MC02 (H723) 与官方 C 板 (F407) |
 
 **上位机自研仓（现状 11 仓）**（结构见 [`repository_structure.md`](repository_structure.md) §2）：

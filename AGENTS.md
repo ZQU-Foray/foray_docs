@@ -73,17 +73,17 @@ python3 -B -c "from pathlib import Path; s=Path('diesel_2027_traceability.md').r
 
 6. 报告改动路径、验证命令与观察结果；验收/评审由独立角色记录，不由实现者自评。
 
-## 6. 当前已知边界（2026-12-19 核验；2026-12-24 收尾复核）
+## 6. 当前已知边界（2026-12-19 核验；2026-12-24 收尾复核与合并后回读）
 
-> **2026-12-24 收尾复核**：PR #23 已合入 `diesel_interfaces` 的 `dev`（merge `91e061c`，2026-12-20）；D06 下游确认/组织记录与 D04 旧分支处置仍未完成；#21 与 PR #24（`feat/vision-target-messages`）为新增目标态势线，远端另有 `feat/autonomy-intent` 新分支，均不在 E1 旧视觉/D04 旧线清单内。§4 硬规则 4 与 8 的规则正文原样保留，继续作为 Phase 1 约束；Phase 2 已发生 `diesel_interfaces` 仓内旧视觉在役移除（见下），规则修订另行立项。
+> **2026-12-24 收尾复核与合并后回读**：PR #23 已合入 `diesel_interfaces` 的 `dev`（merge `91e061c`，2026-12-20）；收尾 PR #26（`diesel_interfaces`，merge `8f61fae`）、#6（`foray_docs`，merge `4eb3b10`）、#44（`.github`，merge `91af4b3`）与 PR #7（`diesel_interfaces`，merge `fe4a1bb`）均已合入（2026-12-24）；`.github` 的 `CONTRIBUTING.md` 已同步；D06 下游确认/组织记录与 D04 旧分支确认仍未完成，由跟踪 Issue #27/#28 承接；#21 与 PR #24（`feat/vision-target-messages`）为新增目标态势线，远端另有 `feat/autonomy-intent` 新分支，均不在 E1 旧视觉/D04 旧线清单内。§4 硬规则 4 与 8 的规则正文原样保留，继续作为 Phase 1 约束；Phase 2 已发生 `diesel_interfaces` 仓内旧视觉在役移除（见下），规则修订另行立项。
 
 - **仓**：11 个 `diesel_*` 上位机仓存在，`diesel_decision` 仍是实际仓；`diesel_autonomy`、`diesel_teleop`、`diesel_safety` 尚未创建/更名。目标三仓在 README 只以文本标注，不提供链接。
 - **旧视觉契约**：退役方向已裁决并发出通知；`diesel_interfaces` 仓内旧视觉在役定义/生成/构建已随 PR #23（`91e061c`，2026-12-20）移除；全范围核查、下游迁移确认与跨仓文档清理**未完成**（D06 未完成）。不得写“已退役完成”或“全下游已迁移”。
-- **D03/D04**：`diesel_interfaces` 的 `origin/dev` 已通过 PR #23（`91e061c`，2026-12-20）落三包结构与 `dev` 基线；其他仓按 D03 的迁移未完成。**D04 仅针对 `diesel_interfaces` 旧工作分支**：旧线清单公告已发（7 条旧线，2026-12-19），截至 2026-12-24 无负责人/备份确认回复，备份/停用未执行（E1 所列线索：`feat/vision-msgs`、`feat/robolink-rebase`；远端另有 `feat/autonomy-intent`、`feat/vision-target-messages` 新线，不在 D04 旧线清单）。
+- **D03/D04**：`diesel_interfaces` 的 `origin/dev` 已通过 PR #23（`91e061c`，2026-12-20）落三包结构与 `dev` 基线；其他仓按 D03 的迁移未完成。**D04 仅针对 `diesel_interfaces` 旧工作分支**：旧线清单公告已发（7 条旧线，2026-12-19）；其中 PR #7（head `docs/robolink-status-accuracy`）已于 2026-12-24 合入 `dev`（merge `fe4a1bb`），其余旧线截至 2026-12-24 无负责人/备份确认回复，备份/停用未执行（E1 所列线索：`feat/vision-msgs`、`feat/robolink-rebase`；远端另有 `feat/autonomy-intent`、`feat/vision-target-messages` 新线，不在 D04 旧线清单）。
 - **其他仓旧分支待核（不属于 D04）**：`diesel_navigation` 的 `dev-rz` 等线索独立记录、须另行核验，不据此停用（见 `repository_structure.md` §6.1、§10；追溯矩阵 §5 第 9 项）。
 - **D13–D20**：新包强制四段式，存量包仍按旧式登记、下一次破坏性版本迁移；没有全组织一次性重命名；未来 CI 检查未部署。
 - **D21**：`diesel_decision` → `diesel_autonomy` 的更名、`diesel_teleop` 与 `diesel_safety` 的创建/安全门迁移均未执行。
-- **组织工程**：`.github` 的 `ci-template.yml` 已删除，当前无 `namespace-guard`/`style-config` 作业；`CONTRIBUTING` 仍含旧仓名、旧包名与旧 CI 模板叙述，属 Phase 2 同步项（见追溯矩阵 §5）。不得把这些旧叙述当现行规则。
+- **组织工程**：`.github` 的 `ci-template.yml` 已删除，当前无 `namespace-guard`/`style-config` 作业；`CONTRIBUTING.md` 已按 Phase 2 同步（[PR #44](https://github.com/ZQU-Foray/.github/pull/44) 合入 `main`，merge `91af4b3`，2026-12-24；追溯矩阵 §5 第 1 项完成）。不得把旧包名/CI 模板叙述当现行规则。
 - **候选**：E20 后续讨论中的字段/频率/阈值、未关闭的接口提案与 RFC 候选均未冻结；以 `interface_contract.md` §6.3 与追溯矩阵为准。
 
 ## 7. 发现跨范围问题
